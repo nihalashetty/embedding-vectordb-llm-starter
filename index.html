@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Local AI Document Chat</title>
+  <style>
+    body { font-family: sans-serif; margin: 2em; }
+    #chat { border: 1px solid #ccc; padding: 1em; max-width: 600px; margin-bottom: 1em; }
+    #messages { min-height: 100px; margin-bottom: 1em; }
+    .user { color: #1976d2; }
+    .bot { color: #388e3c; }
+  </style>
+</head>
+<body>
+  <h2>Local AI Document Chat</h2>
+  <form id="upload-form">
+    <input type="file" id="file-input" required />
+    <button type="submit">Upload & Index</button>
+  </form>
+  <div id="upload-status"></div>
+  <div id="chat">
+    <div id="messages"></div>
+    <form id="chat-form">
+      <input type="text" id="question" placeholder="Ask about your document..." required />
+      <button type="submit">Send</button>
+    </form>
+  </div>
+  <script>
+    const uploadForm = document.getElementById('upload-form');
+    const fileInput = document.getElementById('file-input');
+    const uploadStatus = document.getElementById('upload-status');
+    const chatForm = document.getElementById('chat-form');
+    const messages = document.getElementById('messages');
+    const questionInput = document.getElementById('question');
+    let indexed = false;
+
+    uploadForm.onsubmit = async (e) => {
+      e.preventDefault();
+      const file = fileInput.files[0];
+      if (!file) return;
+      uploadStatus.textContent = 'Uploading...';
+      const formData = new FormData();
+      formData.append('file', file);
+      const res = await fetch('http://localhost:5000/upload', {
+        method: 'POST',
+        body: formData
+      });
+      const data = await res.json();
+      if (data.status === 'indexed') {
+        uploadStatus.textContent = 'Document indexed!';
+        indexed = true;
+      } else {
+        uploadStatus.textContent = 'Failed to index.';
+      }
+    };
+
+    chatForm.onsubmit = async (e) => {
+      e.preventDefault();
+      if (!indexed) {
+        alert('Please upload and index a document first.');
+        return;
+      }
+      const question = questionInput.value;
+      messages.innerHTML += `<div class='user'><b>You:</b> ${question}</div>`;
+      questionInput.value = '';
+      const res = await fetch('http://localhost:5000/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question })
+      });
+      const data = await res.json();
+      messages.innerHTML += `<div class='bot'><b>AI:</b> ${data.answer}</div>`;
+      messages.scrollTop = messages.scrollHeight;
+    };
+  </script>
+</body>
+</html>
