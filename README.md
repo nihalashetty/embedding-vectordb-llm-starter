@@ -1,4 +1,4 @@
-<h1 align="center">📝 Local AI Document Chat Starter</h1>
+<h1 align="center">Local AI Document Chat Starter</h1>
 
 <p align="center">
 <b>Minimal, open-source template for building a local AI-powered document chat app.</b><br>
@@ -9,11 +9,11 @@
 
 ## Features
 
-- 📄 Upload a document (PDF, TXT, etc.)
-- 🧠 Local vector DB (Chroma, HuggingFace Embeddings)
-- 🤖 Gemini AI (Google Generative AI) for chat responses
-- ⚡ No cloud, no user accounts, no dashboards
-- 🖥️ Simple HTML+JS frontend for file upload and chat
+- Upload a document (PDF, TXT, etc.)
+- Local vector DB (Chroma, HuggingFace Embeddings)
+- Gemini AI (Google Generative AI) for chat responses
+- No cloud, no user accounts, no dashboards
+- Simple HTML+JS frontend for file upload and chat
 
 ## Quick Start
 
